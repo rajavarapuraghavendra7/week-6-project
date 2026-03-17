@@ -1,0 +1,290 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+<title>My E-Commerce Store</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(120deg,#00c6ff,#0072ff);
+}
+
+/* Main container */
+
+.container{
+display:grid;
+grid-template-rows:80px 80px 1fr 60px;
+height:100vh;
+}
+
+/* Header */
+
+.header{
+background:linear-gradient(90deg,#ff512f,#dd2476);
+color:white;
+text-align:center;
+line-height:80px;
+font-size:30px;
+letter-spacing:2px;
+}
+
+/* Sale banner */
+
+.sale{
+background:linear-gradient(90deg,#ff0000,#ff9900);
+color:white;
+text-align:center;
+line-height:80px;
+font-size:24px;
+font-weight:bold;
+}
+
+/* Layout */
+
+.main{
+display:grid;
+grid-template-columns:1fr 3fr;
+}
+
+/* Sidebar */
+
+.categories{
+background:#1abc9c;
+padding:20px;
+}
+
+.categories h3{
+color:white;
+}
+
+.categories label{
+display:block;
+background:#8e44ad;
+color:white;
+padding:12px;
+margin-bottom:12px;
+border-radius:8px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.categories label:hover{
+background:#ff6b6b;
+transform:scale(1.05);
+}
+
+/* Hide radio buttons */
+
+input[type="radio"]{
+display:none;
+}
+
+/* Product grid */
+
+.products{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+padding:20px;
+background:#111;
+}
+
+/* Product cards */
+
+.product{
+background:linear-gradient(145deg,#ff7675,#e17055);
+padding:12px;
+text-align:center;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.5);
+transition:0.3s;
+}
+
+.product:hover{
+transform:scale(1.05);
+}
+
+.product img{
+width:100%;
+height:200px;
+object-fit:cover;
+border-radius:6px;
+}
+
+.price{
+color:#00ff9d;
+font-weight:bold;
+font-size:18px;
+}
+
+/* Buttons */
+
+button{
+margin:6px;
+padding:10px 16px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+font-weight:bold;
+transition:0.3s;
+}
+
+/* Cart button */
+
+.cart{
+background:linear-gradient(90deg,#36d1dc,#5b86e5);
+color:white;
+}
+
+/* Buy button */
+
+.buy{
+background:linear-gradient(90deg,#00b09b,#96c93d);
+color:white;
+}
+
+/* Blink animation */
+
+@keyframes blink{
+0%{opacity:1;}
+50%{opacity:0.3;}
+100%{opacity:1;}
+}
+
+/* Hover effect */
+
+button:hover{
+animation:blink 0.6s infinite;
+transform:scale(1.1);
+box-shadow:0 0 10px white;
+}
+
+/* Footer */
+
+.footer{
+background:#111;
+color:white;
+text-align:center;
+line-height:60px;
+font-size:18px;
+}
+
+/* FILTER SYSTEM */
+
+/* Hide all products */
+
+.product{
+display:none;
+}
+
+/* Show all */
+
+#all:checked ~ .main .products .product{
+display:block;
+}
+
+/* Mobiles */
+
+#mobile:checked ~ .main .products .mobile{
+display:block;
+}
+
+/* Laptops */
+
+#laptop:checked ~ .main .products .laptop{
+display:block;
+}
+
+/* Accessories */
+
+#accessory:checked ~ .main .products .accessory{
+display:block;
+}
+
+/* Watches */
+
+#watch:checked ~ .main .products .watch{
+display:block;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">My E-Commerce Store</div>
+
+<div class="sale">🔥 Big Sale 50% OFF 🔥</div>
+
+<input type="radio" name="cat" id="all" checked>
+<input type="radio" name="cat" id="mobile">
+<input type="radio" name="cat" id="laptop">
+<input type="radio" name="cat" id="accessory">
+<input type="radio" name="cat" id="watch">
+
+<div class="main">
+
+<div class="categories">
+<h3>Categories</h3>
+
+<label for="all">All</label>
+<label for="mobile">Mobiles</label>
+<label for="laptop">Laptops</label>
+<label for="accessory">Accessories</label>
+<label for="watch">Watches</label>
+
+</div>
+
+<div class="products">
+
+<div class="product mobile">
+<img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9">
+<h4>Mobile Phone</h4>
+<p class="price">₹15999</p>
+<p>Latest smartphone</p>
+<button class="cart">Add to Cart</button>
+<button class="buy">Buy Now</button>
+</div>
+
+<div class="product laptop">
+<img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8">
+<h4>Laptop</h4>
+<p class="price">₹55999</p>
+<p>Powerful laptop</p>
+<button class="cart">Add to Cart</button>
+<button class="buy">Buy Now</button>
+</div>
+
+<div class="product accessory">
+<img src="https://tse2.mm.bing.net/th/id/OIP.JA8YTHyXaMNDHgjabg-7EAHaIO?pid=Api&P=0&h=180">
+<h4>Headphones</h4>
+<p class="price">₹1999</p>
+<p>High quality sound</p>
+<button class="cart">Add to Cart</button>
+<button class="buy">Buy Now</button>
+</div>
+
+<div class="product watch">
+<img src="https://tse1.mm.bing.net/th/id/OIP.G3TohTx6QtMkIfSKP6g3OgHaEK?pid=Api&P=0&h=180">
+<h4>Smart Watch</h4>
+<p class="price">₹2999</p>
+<p>Fitness tracking watch</p>
+<button class="cart">Add to Cart</button>
+<button class="buy">Buy Now</button>
+</div>
+
+</div>
+</div>
+
+<div class="footer">© Copyrights Reserved 2026</div>
+
+</div>
+
+</body>
+</html>
+```
